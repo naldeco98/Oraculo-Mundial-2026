@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORÁCULO 2026 - AI FIFA World Cup Predictor</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-logo">
+                <i class="fa-solid fa-brain-circuit oracle-icon"></i>
+                <div class="title-area">
+                    <h1>ORÁCULO <span>FIFA 2026</span></h1>
+                    <p>Go-Powered Live Prediction Engine & Monte Carlo Simulator</p>
+                </div>
+            </div>
+            <div class="header-status">
+                <div id="status-badge" class="badge badge-live">
+                    <span class="pulse-dot"></span> <span id="status-text">Conectado API</span>
+                </div>
+                <div class="last-update">
+                    Actualizado: <span id="last-update-time">-</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpis">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-circle-play"></i></div>
+                <div class="kpi-data">
+                    <span class="kpi-value" id="kpi-played">-</span>
+                    <span class="kpi-title">Partidos Jugados</span>
+                </div>
+            </div>
+            <div class="kpi-card highlight">
+                <div class="kpi-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="kpi-data">
+                    <span class="kpi-value" id="kpi-favorite">-</span>
+                    <span class="kpi-title">Favorito del Oráculo</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-soccer-ball"></i></div>
+                <div class="kpi-data">
+                    <span class="kpi-value" id="kpi-goals">-</span>
+                    <span class="kpi-title">Promedio Goles</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="kpi-data">
+                    <span class="kpi-value" id="kpi-top-elo">-</span>
+                    <span class="kpi-title">Top Líder Elo</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="fixtures"><i class="fa-solid fa-calendar-days"></i> Resultados y Predicciones</button>
+            <button class="tab-btn" data-tab="tournament-fixture"><i class="fa-solid fa-diagram-project"></i> Fixture Mundial</button>
+            <button class="tab-btn" data-tab="rankings"><i class="fa-solid fa-ranking-star"></i> Ranking Elo en Vivo</button>
+            <button class="tab-btn" data-tab="oracle"><i class="fa-solid fa-wand-magic-sparkles"></i> Simulación Monte Carlo</button>
+            <button class="tab-btn" data-tab="sandbox"><i class="fa-solid fa-sliders"></i> Simulador H2H</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-box">
+            
+            <!-- Tab: Fixtures & Predictions -->
+            <section id="tab-fixtures" class="tab-content active">
+                <div class="content-header">
+                    <h2>Calendario y Predicciones en Vivo</h2>
+                    <div class="filter-bar">
+                        <button class="filter-btn active" data-filter="all">Todos</button>
+                        <button class="filter-btn" data-filter="live"><span class="live-dot"></span> En Vivo</button>
+                        <button class="filter-btn" data-filter="upcoming">Próximos</button>
+                        <button class="filter-btn" data-filter="finished">Finalizados</button>
+                    </div>
+                </div>
+                <div class="fixtures-grid" id="fixtures-container">
+                    <div class="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Cargando partidos del mundial...</div>
+                </div>
+            </section>
+
+            <!-- Tab: Tournament Fixture -->
+            <section id="tab-tournament-fixture" class="tab-content">
+                <div class="content-header">
+                    <h2>Fixture del Mundial 2026</h2>
+                    <p class="description">Sigue el desarrollo de la copa en tiempo real. Resultados, tablas de posiciones de grupos y la llave eliminatoria actualizada en vivo.</p>
+                    <div class="subfilter-bar" style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center;">
+                        <button class="subfilter-btn active" data-subtab="bracket-view"><i class="fa-solid fa-sitemap"></i> Llave Eliminatoria</button>
+                        <button class="subfilter-btn" data-subtab="groups-view"><i class="fa-solid fa-table-cells"></i> Fase de Grupos</button>
+                    </div>
+                </div>
+                
+                <!-- Subtab: Bracket View -->
+                <div id="subtab-bracket-view" class="subtab-content active">
+                    <div class="bracket-outer-container">
+                        <div class="bracket-scroll-container" id="bracket-container">
+                            <div class="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Cargando llave eliminatoria...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtab: Groups View -->
+                <div id="subtab-groups-view" class="subtab-content">
+                    <div class="groups-grid-container" id="groups-container">
+                        <div class="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Cargando tablas de posiciones...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Elo Rankings -->
+            <section id="tab-rankings" class="tab-content">
+                <div class="content-header">
+                    <h2>Ranking Elo del Torneo</h2>
+                    <p class="description">Las calificaciones Elo se actualizan dinámicamente partido tras partido según los resultados reales obtenidos.</p>
+                </div>
+                <div class="table-container">
+                    <table class="elo-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Equipo</th>
+                                <th>Grupo</th>
+                                <th class="text-right">Elo Inicial</th>
+                                <th class="text-right">Elo Actual</th>
+                                <th class="text-center">Forma</th>
+                                <th class="text-center">Noticias</th>
+                                <th class="text-center">Cambio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankings-container">
+                            <tr>
+                                <td colspan="8" class="text-center"><div class="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Cargando rankings Elo...</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tab: Monte Carlo Simulation -->
+            <section id="tab-oracle" class="tab-content">
+                <div class="content-header">
+                    <h2>Simulación Oracle (10,000 Iteraciones)</h2>
+                    <p class="description">Simulación basada en algoritmos Monte Carlo del fixture restante del torneo utilizando las clasificaciones Elo actualizadas.</p>
+                </div>
+                <div class="table-container">
+                    <table class="sim-table">
+                        <thead>
+                            <tr>
+                                <th>Equipo</th>
+                                <th>Grupo</th>
+                                <th class="text-right">R32 %</th>
+                                <th class="text-right">R16 %</th>
+                                <th class="text-right">CF %</th>
+                                <th class="text-right">SF %</th>
+                                <th class="text-right">Final %</th>
+                                <th class="text-right">Campeón %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="oracle-container">
+                            <tr>
+                                <td colspan="8" class="text-center"><div class="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> Simulando torneo en el servidor...</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tab: Head-to-Head Sandbox -->
+            <section id="tab-sandbox" class="tab-content">
+                <div class="content-header">
+                    <h2>Simulador de Enfrentamiento Head-to-Head</h2>
+                    <p class="description">Selecciona dos equipos cualesquiera y simula un partido basado en sus calificaciones Elo actuales.</p>
+                </div>
+                
+                <div class="sandbox-creator">
+                    <div class="sandbox-team-selector">
+                        <div class="selector-card">
+                            <label>Equipo Local</label>
+                            <select id="sandbox-team-a" class="custom-select">
+                                <!-- Options populated by JS -->
+                            </select>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="selector-card">
+                            <label>Equipo Visitante</label>
+                            <select id="sandbox-team-b" class="custom-select">
+                                <!-- Options populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sandbox-controls">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="sandbox-ko" class="custom-checkbox">
+                            <label for="sandbox-ko">Es partido de Eliminación Directa (Sin empate)</label>
+                        </div>
+                        <button id="run-sandbox-btn" class="action-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Ejecutar Predicción</button>
+                    </div>
+                </div>
+
+                <div class="sandbox-results" id="sandbox-results-container" style="display: none;">
+                    <div class="prediction-card-large">
+                        <div class="prediction-header-large">
+                            <div class="pred-team-title">
+                                <span id="res-team-a-name">-</span>
+                                <span class="elo-val" id="res-team-a-elo">(- ELO)</span>
+                            </div>
+                            <div class="vs-text">VS</div>
+                            <div class="pred-team-title text-right">
+                                <span class="elo-val" id="res-team-b-elo">(- ELO)</span>
+                                <span id="res-team-b-name">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Expected Goals -->
+                        <div class="xg-meter-container">
+                            <div class="xg-title">Goles Esperados (λ)</div>
+                            <div class="xg-values">
+                                <span id="res-team-a-xg">0.00</span>
+                                <span>vs</span>
+                                <span id="res-team-b-xg">0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Probabilities Bar -->
+                        <div class="prob-bar-container">
+                            <div class="prob-labels">
+                                <span id="lbl-prob-win-a">Local: 0%</span>
+                                <span id="lbl-prob-draw">Empate: 0%</span>
+                                <span id="lbl-prob-win-b">Visitante: 0%</span>
+                            </div>
+                            <div class="prob-bar">
+                                <div class="prob-segment win-a" id="bar-win-a" style="width: 33.3%;"></div>
+                                <div class="prob-segment draw" id="bar-draw" style="width: 33.3%;"></div>
+                                <div class="prob-segment win-b" id="bar-win-b" style="width: 33.3%;"></div>
+                            </div>
+                            <div class="qualify-odds" id="qualify-odds-box" style="display: none;">
+                                Probabilidad de Clasificar: 
+                                <strong id="res-team-a-qualify-prob">0%</strong> vs 
+                                <strong id="res-team-b-qualify-prob">0%</strong>
+                            </div>
+                        </div>
+
+                        <!-- Score probabilities -->
+                        <div class="score-probs-section">
+                            <h3>Marcadores Más Probables</h3>
+                            <div class="scores-list" id="res-scores-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- News Headlines comparison -->
+                        <div class="sandbox-news-section" id="res-news-section" style="margin-top: 2rem; border-top: 1px solid var(--card-border); padding-top: 1.5rem;">
+                            <h3>Últimas Noticias y Sentimiento</h3>
+                            <div class="sandbox-news-cols">
+                                <div class="news-col" id="news-col-home">
+                                    <h4><span id="news-team-a-name">-</span></h4>
+                                    <div class="sentiment-badge-large" id="news-team-a-badge">Sentimiento: -</div>
+                                    <ul class="news-list" id="news-team-a-list">
+                                        <!-- Headlines -->
+                                    </ul>
+                                </div>
+                                <div class="news-col" id="news-col-away">
+                                    <h4><span id="news-team-b-name">-</span></h4>
+                                    <div class="sentiment-badge-large" id="news-team-b-badge">Sentimiento: -</div>
+                                    <ul class="news-list" id="news-team-b-list">
+                                        <!-- Headlines -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Datos en tiempo real alimentados de worldcup26.ir. Modelo de predicción de Poisson entrenado con clasificaciones Elo actualizadas dinámicamente.</p>
+            <p class="copyright">Oráculo FIFA 2026 &copy; Hecho con Golang y Vanilla CSS.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js?v=4"></script>
+</body>
+</html>
