@@ -363,7 +363,7 @@ func SetupHTTPServer(port int) *http.Server {
 	mux.HandleFunc("/api/news", handleGetTeamNews)
 
 	server := &http.Server{
-		Addr:    fmt.Sprintf(":%d", port),
+		Addr:    fmt.Sprintf("0.0.0.0:%d", port),
 		Handler: mux,
 	}
 

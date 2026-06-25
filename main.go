@@ -16,7 +16,7 @@ func main() {
 	port := 8080
 	server := SetupHTTPServer(port)
 
-	log.Printf("Prediction dashboard running at: http://localhost:%d", port)
+	log.Printf("Prediction dashboard running at: http://0.0.0.0:%d (accessible from any IP)", port)
 	log.Println("Press Ctrl+C to exit.")
 
 	if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
